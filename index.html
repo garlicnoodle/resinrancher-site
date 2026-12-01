@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResinRancher</title>
+<meta name="description" content="ResinRancher makes cannabis concentrates for adults 21 and over in New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm and soft, adult: few hues, clean ink, a lot of white
+   IDEA   a page of Japanese manga ink work about resin itself; style only, no characters, faces or mascots
+   PICTURE wide manga panel of trichomes ripening clear to cloudy to amber, screentone shading, narration boxes; a four-panel strip of the textures
+   COLOUR pure white paper, resin-umber ink #24170E, amber #DDA04A only where resin is and in one full band
+   TYPE   Zen Maru Gothic throughout: soft rounded, not script and not bubble
+   LAYOUT laptop: title and intro across the top, plate full bleed beneath; phone: title, intro, plate, then sections stacked */
+:root {
+  --paper: #FFFFFF;
+  --ink: #24170E;
+  --soft: #5E4E40;
+  --rule: #E6DED2;
+  --amber: #C98A30;
+  --night: #1E140C;
+  --disp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Arial Rounded MT", "Segoe UI", sans-serif;
+  --text: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Arial Rounded MT", "Segoe UI", sans-serif;
+  --gut: max(5vw, 16px);
+  color-scheme: light;
+}
+:root[data-theme=dark], :root[data-theme=light] { color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body.gated { overflow: hidden; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--disp); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem); line-height: 1.12; }
+h2 { font-size: clamp(1.9rem, 3.1vw, 2.6rem); line-height: 1.15; }
+h3 { font-size: 1.5rem; line-height: 1.25; }
+p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gut); }
+
+/* top bar and header */
+.topbar { background: var(--night); color: #EFE6D8; font-size: 14px; text-align: center; padding: 8px var(--gut); }
+.head { border-bottom: 1px solid var(--rule); }
+.head .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+.head ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(16px, 2.6vw, 34px); }
+.head .right ul { justify-content: flex-end; }
+.head nav a { text-decoration: none; font-size: 15px; font-weight: 500; }
+.head nav a:hover { text-decoration: underline; }
+/* Logo slot: swap this text for the RR monogram file when it arrives */
+.mark { font-family: var(--disp); font-weight: 700; font-size: clamp(1.1rem, 1.9vw, 1.35rem); letter-spacing: 0.22em; text-decoration: none; line-height: 1; white-space: nowrap; padding-left: 0.2em; }
+
+/* hero */
+.intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(28px, 3.5vw, 44px); }
+.intro .lede { display: grid; gap: 22px; max-width: 42ch; }
+.intro .lede p { color: var(--soft); font-size: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; font: 500 15px/1 var(--text); text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.btn:hover { background: #3A2A1D; }
+.btn.quiet { background: transparent; color: var(--ink); }
+.btn.quiet:hover { background: #F5EFE6; }
+.plate { position: relative; height: clamp(270px, 33vw, 440px); }
+.plate svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.caption { display: flex; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; font-size: 15px; color: var(--soft); }
+.caption span:last-child { white-space: nowrap; }
+.capband { border-bottom: 1px solid var(--rule); }
+
+/* sections */
+.band { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(64px, 9vw, 120px); }
+.band + .band { border-top: 1px solid var(--rule); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 80px); }
+.label { font-size: 15px; color: var(--soft); padding-top: 12px; }
+.statement { display: grid; gap: 26px; max-width: 34em; }
+.statement .big { font-family: var(--disp); font-weight: 500; font-size: clamp(1.45rem, 2.4vw, 1.95rem); line-height: 1.5; }
+.statement p:not(.big) { color: var(--soft); max-width: 60ch; }
+
+.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); margin-top: clamp(36px, 5vw, 56px); }
+.method { display: grid; gap: 14px; align-content: start; }
+.method > p { color: var(--soft); }
+dl { margin: 8px 0 0; display: grid; grid-template-columns: 10em minmax(0, 1fr); column-gap: 18px; border-top: 1px solid var(--ink); font-size: 16px; }
+dt, dd { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+dt { color: var(--soft); }
+
+.tex-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+.tex-head p { color: var(--soft); max-width: 44ch; }
+.scale { display: flex; align-items: center; gap: 14px; margin-top: clamp(32px, 4vw, 48px); font-size: 15px; font-weight: 500; color: var(--soft); }
+.scale i { flex: 1; height: 1px; background: var(--ink); position: relative; }
+.scale i::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left: 8px solid var(--ink); border-right: 0; }
+.textures { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.textures li { display: grid; gap: 8px; align-content: start; }
+.spec { width: 100%; aspect-ratio: 300 / 220; display: block; margin-bottom: 10px; }
+.textures h3 { font-size: 1.35rem; }
+.textures p { color: var(--soft); font-size: 16px; }
+.note { margin-top: clamp(40px, 5vw, 56px); padding-top: 18px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 16px; }
+
+.find { background: #93591A; color: #FFF7EA; }
+.find a:hover { color: #FFFFFF; }
+.find .split { align-items: start; }
+.find .text { display: grid; gap: 20px; max-width: 56ch; }
+.find .text p { font-size: 18px; }
+.contact { display: grid; gap: 4px; padding-top: 22px; border-top: 1px solid rgba(255, 247, 234, 0.35); }
+.contact h3 { font-size: 1.5rem; }
+
+/* footer */
+.foot { background: var(--night); color: #EFE6D8; padding: clamp(56px, 7vw, 88px) 0 36px; font-size: 15px; }
+.foot .wrap { display: grid; gap: 40px; }
+.foot-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 26px; }
+.foot nav a { text-decoration: none; }
+.foot a:hover { color: #E9C57E; }
+.legal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding-top: 32px; border-top: 1px solid #4A3A2C; }
+/* Required NY consumer warning: yellow box, black Arial */
+.warning { background: #FFFF00; color: #000000; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.5; padding: 14px 18px; border: 1px solid #000000; }
+.warning ul { display: grid; gap: 2px; padding-left: 1.1em; }
+.hope { display: grid; gap: 6px; color: #D9CDBB; }
+.hope strong { color: #EFE6D8; font-weight: 500; }
+.fine { color: #B3A592; font-size: 13px; }
+
+/* age gate */
+.gate { position: fixed; inset: 0; z-index: 50; background: rgba(30, 20, 12, 0.7); display: grid; place-items: center; padding: 20px; }
+.gate[hidden] { display: none; }
+.gate-card { background: var(--paper); max-width: 500px; width: 100%; padding: clamp(32px, 6vw, 56px); display: grid; gap: 18px; justify-items: start; }
+.gate-card p { color: var(--soft); }
+.gate-card .mark { font-size: 1.1rem; margin-bottom: 8px; padding-left: 0; }
+
+@media (max-width: 900px) {
+  .intro, .split, .methods, .tex-head, .legal { grid-template-columns: minmax(0, 1fr); }
+  .textures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .head .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; }
+  .head ul, .head .right ul { justify-content: center; }
+  .head .left { order: 2; }
+  .head .right { order: 3; }
+  .caption { flex-direction: column; gap: 4px; }
+  dl { grid-template-columns: 8.5em minmax(0, 1fr); column-gap: 12px; }
+}
+@media (max-width: 460px) {
+  .textures { grid-template-columns: minmax(0, 1fr); }
+  .spec { max-width: 320px; }
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc" hidden>
+  <div class="gate-card">
+    <span class="mark">RESINRANCHER</span>
+    <h2 id="gate-title">Are you 21 or older?</h2>
+    <p id="gate-desc">This site is about cannabis products and is only for adults 21 and over.</p>
+    <div class="actions" id="gate-actions">
+      <button type="button" class="btn" id="gate-yes">Yes, I'm 21 or older</button>
+      <button type="button" class="btn quiet" id="gate-no">No, I'm under 21</button>
+    </div>
+  </div>
+</div>
+
+<div class="topbar">For adults 21 and over in New York.</div>
+
+<header class="head">
+  <div class="wrap">
+    <nav class="left" aria-label="Sections">
+      <ul><li><a href="#about">About</a></li><li><a href="#range">The range</a></li></ul>
+    </nav>
+    <a class="mark" href="#top" aria-label="ResinRancher home">RESINRANCHER</a>
+    <nav class="right" aria-label="Find us">
+      <ul><li><a href="#find">Where to find us</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section aria-labelledby="hero-title">
+    <div class="wrap intro">
+      <h1 id="hero-title">The resin of the plant, carefully kept.</h1>
+      <div class="lede">
+        <p>ResinRancher makes cannabis concentrates for adults 21 and over in New York. Our first release is in preparation.</p>
+        <div class="actions">
+          <a class="btn" href="#range">See the range</a>
+          <a class="btn quiet" href="#find">Where to find us</a>
+        </div>
+      </div>
+    </div>
+    <div class="plate" id="plate" role="img" aria-label="Ink drawing of glandular trichomes on a cannabis flower, their heads turning from clear on the left to cloudy and then amber on the right."></div>
+    <div class="capband">
+      <div class="wrap caption">
+        <span>Glandular trichomes on a cannabis flower. Resin forms in their heads, which turn from clear to cloudy to amber as the plant ripens.</span>
+        <span>Plate I</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <h2 id="about-title" class="label">About ResinRancher</h2>
+      <div class="statement">
+        <p class="big">Resin is the part of the cannabis plant that carries its aroma and character. Our work is to separate it from the plant and keep it as close as we can to how it was.</p>
+        <p>That means paying attention to temperature at every step, working in quantities we can watch closely, and letting each batch take the time it needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="range" aria-labelledby="range-title">
+    <div class="wrap">
+      <h2 id="range-title">Two ways to make a concentrate</h2>
+      <div class="methods">
+        <article class="method">
+          <h3>Rosin</h3>
+          <p>Pressed from flower or hash with heat and pressure alone.</p>
+          <dl>
+            <dt>Method</dt><dd>Heat and pressure</dd>
+            <dt>Solvents</dt><dd>None</dd>
+            <dt>Starting material</dt><dd>Flower or hash</dd>
+            <dt>Storage</dt><dd>Cool, dark and airtight</dd>
+          </dl>
+        </article>
+        <article class="method">
+          <h3>Live resin</h3>
+          <p>Extracted from plants frozen right after harvest.</p>
+          <dl>
+            <dt>Method</dt><dd>Solvent extraction, purged before packaging</dd>
+            <dt>Solvents</dt><dd>Removed before packaging</dd>
+            <dt>Starting material</dt><dd>Fresh-frozen plants</dd>
+            <dt>Storage</dt><dd>Cool, dark and airtight</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="tex-title">
+    <div class="wrap">
+      <div class="tex-head">
+        <h2 id="tex-title">Four textures</h2>
+        <p>What the word on a label tells you about what is in the jar.</p>
+      </div>
+      <div class="scale" aria-hidden="true"><span>Softest</span><i></i><span>Firmest</span></div>
+      <ol class="textures">
+        <li><svg class="spec" data-k="sauce" viewBox="0 0 300 220" role="img" aria-label="Sauce: an amber pool with crystals in it"></svg><h3>Sauce</h3><p>Runny and syrupy, often with crystals in it.</p></li>
+        <li><svg class="spec" data-k="badder" viewBox="0 0 300 220" role="img" aria-label="Badder: a soft whipped mound"></svg><h3>Badder</h3><p>Soft and whipped, like cake batter.</p></li>
+        <li><svg class="spec" data-k="sugar" viewBox="0 0 300 220" role="img" aria-label="Sugar: a pile of wet grains"></svg><h3>Sugar</h3><p>Wet and grainy, like damp brown sugar.</p></li>
+        <li><svg class="spec" data-k="shatter" viewBox="0 0 300 220" role="img" aria-label="Shatter: a cracked glassy slab"></svg><h3>Shatter</h3><p>Hard and glassy. It snaps when it's cool.</p></li>
+      </ol>
+      <p class="note">Our first release will be listed here before it reaches stores.</p>
+    </div>
+  </section>
+
+  <section class="band find" id="find" aria-labelledby="find-title">
+    <div class="wrap split">
+      <h2 id="find-title">Where to find us</h2>
+      <div class="text">
+        <p>ResinRancher is coming to licensed dispensaries in New York. Buy only from licensed stores: look for the state's verification sticker in the window, or check the store against the Office of Cannabis Management's list.</p>
+        <p><a href="https://cannabis.ny.gov/dispensary-location-verification">Check the list of licensed dispensaries</a></p>
+        <div class="contact">
+          <h3>Stores and press</h3>
+          <p>hello@resinrancher.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="mark" href="#top" aria-label="Back to top">RESINRANCHER</a>
+      <nav aria-label="Footer">
+        <ul><li><a href="#about">About</a></li><li><a href="#range">The range</a></li><li><a href="#find">Where to find us</a></li></ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <div class="warning" role="note" aria-label="Consumer warning">
+        <ul>
+          <li>For use only by persons 21 years of age and older.</li>
+          <li>Keep out of reach of children and pets.</li>
+          <li>If someone accidentally consumes cannabis, contact the Poison Center.</li>
+          <li>Consume responsibly.</li>
+          <li id="rotating-warning">Cannabis can impair concentration and coordination. Do not operate a vehicle or machinery under the influence of cannabis.</li>
+        </ul>
+      </div>
+      <div class="hope">
+        <p><strong>Need help with substance use?</strong></p>
+        <p>The NYS HOPEline is a free, confidential resource for substance use disorder. Call 1-877-8-HOPENY (1-877-846-7369), text HOPENY (467369), or visit <a href="https://oasas.ny.gov/hopeline">oasas.ny.gov/hopeline</a>.</p>
+      </div>
+    </div>
+    <p class="fine">&copy; 2026 ResinRancher. Available only in New York to adults 21 and over.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const INK = '#24170E';
+  const AMB = '#DDA04A', AMB_D = '#A8641A', AMB_L = '#F0C877', MILK = '#F2ECE2';
+  const f1 = n => n.toFixed(1);
+  const rnd = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+  const star = (x, y, s) => `M${f1(x)} ${f1(y - s)} Q${f1(x + s * 0.16)} ${f1(y - s * 0.16)} ${f1(x + s)} ${f1(y)} Q${f1(x + s * 0.16)} ${f1(y + s * 0.16)} ${f1(x)} ${f1(y + s)} Q${f1(x - s * 0.16)} ${f1(y + s * 0.16)} ${f1(x - s)} ${f1(y)} Q${f1(x - s * 0.16)} ${f1(y - s * 0.16)} ${f1(x)} ${f1(y - s)} Z`;
+  const sparkle = (x, y, s, fill = '#fff') => `<path d="${star(x, y, s)}" fill="${fill}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
+  const tones = p => `
+    <pattern id="${p}dt" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r=".85" fill="${INK}"/><circle cx="3.75" cy="3.75" r=".85" fill="${INK}"/></pattern>
+    <pattern id="${p}dd" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r="1.35" fill="${INK}"/><circle cx="3.75" cy="3.75" r="1.35" fill="${INK}"/></pattern>`;
+  /* manga gradation tone: rows of dots that shrink row by row */
+  const gradation = (p, x0, y0, w, h, rMax, fromTop) => {
+    const s = 6, rows = Math.ceil(h / s);
+    let defs = '', body = '';
+    for (let i = 0; i < rows; i++) {
+      const t = i / Math.max(1, rows - 1), r = rMax * (fromTop ? 1 - t : t);
+      if (r < 0.25) continue;
+      defs += `<pattern id="${p}g${i}" width="${s}" height="${s}" patternUnits="userSpaceOnUse" x="${x0}" y="${y0}"><circle cx="${s / 4}" cy="${s / 4}" r="${f1(r)}" fill="${INK}"/><circle cx="${s * 3 / 4}" cy="${s * 3 / 4}" r="${f1(r)}" fill="${INK}"/></pattern>`;
+      body += `<rect x="${x0}" y="${y0 + i * s}" width="${w}" height="${s}" fill="url(#${p}g${i})"/>`;
+    }
+    return { defs, body };
+  };
+
+  /* ---------- Plate I: trichomes in manga ink ---------- */
+  const plate = document.getElementById('plate');
+  const drawPlate = () => {
+    const W = plate.clientWidth, H = plate.clientHeight;
+    if (!W || !H) return;
+    const r = rnd(1847);
+    const g = x => H * 0.88 + Math.sin(x / W * Math.PI * 2.1 + 0.7) * H * 0.035 + Math.sin(x / W * Math.PI * 6.3 + 1.1) * H * 0.012;
+    let edge = 'M-8 ' + f1(g(-8));
+    for (let x = 0; x <= W + 8; x += 8) edge += ' L' + f1(x) + ' ' + f1(g(x));
+    const top = H * 0.27;
+    const stage = fx => fx < 0.36 ? 'c' : fx < 0.68 ? 'm' : 'a';
+    const make = front => {
+      const n = front ? Math.max(9, Math.round(W / 44)) : Math.max(12, Math.round(W / 30));
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const x = (i + 0.5 + (r() - 0.5) * 0.9) * W / n;
+        const by = g(x) + 2;
+        const rh = front ? Math.min(17, Math.max(7, H * 0.034 + r() * H * 0.018)) : Math.min(12, Math.max(5, H * 0.025 + r() * H * 0.012));
+        const h = front ? H * (0.3 + r() * 0.26) : H * (0.22 + r() * 0.3);
+        const hx = x + (r() - 0.5) * H * 0.14;
+        let hy = by - h;
+        if (hy - rh < top) hy = top + rh;
+        const fx = Math.min(1, Math.max(0, hx / W + (r() - 0.5) * 0.12));
+        out.push({ x, by, hx, hy, rh, st: stage(fx), front, spark: r() });
+      }
+      return out;
+    };
+    const stalk = t => {
+      const wb = t.rh * 0.36, wt = t.rh * 0.18, cx = t.x + (t.hx - t.x) * 0.15, cy = t.by - (t.by - t.hy) * 0.55, ny = t.hy + t.rh * 0.7;
+      const L = `M${f1(t.x - wb)} ${f1(t.by)} Q${f1(cx - (wb + wt) / 2)} ${f1(cy)} ${f1(t.hx - wt)} ${f1(ny)}`;
+      const R = `Q${f1(cx + (wb + wt) / 2)} ${f1(cy)} ${f1(t.x + wb)} ${f1(t.by)}`;
+      const shade = `M${f1(t.x + wb * 0.1)} ${f1(t.by)} Q${f1(cx + wt * 0.2)} ${f1(cy)} ${f1(t.hx + wt * 0.1)} ${f1(ny)} L${f1(t.hx + wt)} ${f1(ny)} ${R} Z`;
+      return `<path d="${L} L${f1(t.hx + wt)} ${f1(ny)} ${R} Z" fill="#fff"/><path d="${shade}" fill="url(#pldt)"/>` +
+        `<path d="${L} M${f1(t.hx + wt)} ${f1(ny)} ${R}" fill="none" stroke="${INK}" stroke-width="${t.front ? 1.5 : 1.1}" stroke-linecap="round"/>`;
+    };
+    const head = t => {
+      const R = t.rh, x = t.hx, y = t.hy, a1 = -0.35, a2 = a1 + Math.PI;
+      const x1 = x + Math.cos(a1) * R, y1 = y + Math.sin(a1) * R, x2 = x + Math.cos(a2) * R, y2 = y + Math.sin(a2) * R;
+      const base = t.st === 'c' ? '#fff' : t.st === 'm' ? MILK : AMB;
+      const shadeFill = t.st === 'c' ? 'url(#pldt)' : t.st === 'm' ? 'url(#pldd)' : AMB_D;
+      let s = `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(R)}" fill="${base}"/>` +
+        `<path d="M${f1(x1)} ${f1(y1)} A${f1(R)} ${f1(R)} 0 0 1 ${f1(x2)} ${f1(y2)} A${f1(R * 1.15)} ${f1(R * 1.15)} 0 0 0 ${f1(x1)} ${f1(y1)} Z" fill="${shadeFill}"/>`;
+      if (t.st === 'a') {
+        const hx = x - R * 0.36, hy = y - R * 0.38;
+        s += `<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(R * 0.3)}" ry="${f1(R * 0.19)}" transform="rotate(-35 ${f1(hx)} ${f1(hy)})" fill="#fff"/><circle cx="${f1(x + R * 0.05)}" cy="${f1(y - R * 0.62)}" r="${f1(R * 0.09)}" fill="#fff"/>`;
+      } else {
+        const p = a => [x + Math.cos(a) * R * 0.68, y + Math.sin(a) * R * 0.68];
+        const [ax, ay] = p(3.55), [bx, by] = p(4.35);
+        s += `<path d="M${f1(ax)} ${f1(ay)} A${f1(R * 0.68)} ${f1(R * 0.68)} 0 0 1 ${f1(bx)} ${f1(by)}" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`;
+      }
+      s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(R)}" fill="none" stroke="${INK}" stroke-width="${t.front ? 1.7 : 1.1}"/>`;
+      if (t.front && t.st === 'a' && t.spark > 0.55) s += sparkle(x + R * 1.05, y - R * 1.0, R * 0.62) + sparkle(x + R * 1.55, y - R * 0.25, R * 0.3);
+      return s;
+    };
+    const back = make(false), front = make(true);
+    const sky = gradation('plg', 0, 0, W, Math.round(H * 0.5), 1.7, true);
+    const labels = [['c', 'Clear', 0.17], ['m', 'Cloudy', 0.52], ['a', 'Amber', 0.85]].map(([st, word, zx]) => {
+      const pool = front.filter(t => t.st === st);
+      if (!pool.length) return '';
+      const t = pool.reduce((p, q) => (Math.abs(q.hx - zx * W) < Math.abs(p.hx - zx * W) ? q : p));
+      const bw = word.length * 9.6 + 30, bh = 32, lx = Math.min(W - bw / 2 - 8, Math.max(bw / 2 + 8, t.hx)), by = Math.max(14, H * 0.06);
+      return `<path d="M${f1(lx)} ${f1(by + bh)} L${f1(t.hx)} ${f1(t.hy - t.rh - 5)}" stroke="${INK}" stroke-width="1.3"/>` +
+        `<rect x="${f1(lx - bw / 2)}" y="${f1(by)}" width="${f1(bw)}" height="${bh}" fill="#fff" stroke="${INK}" stroke-width="1.8"/>` +
+        `<text x="${f1(lx)}" y="${f1(by + 21)}" text-anchor="middle" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, Arial Rounded MT, sans-serif" font-weight="500" font-size="16" fill="${INK}">${word}</text>`;
+    }).join('');
+    const groundFill = `${edge} L${W + 8} ${H + 2} L-8 ${H + 2} Z`;
+    plate.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${tones('pl')}${sky.defs}</defs>` +
+      `<g opacity=".28">${sky.body}</g>` +
+      `<g opacity=".55">${back.map(t => stalk(t) + head(t)).join('')}</g>` +
+      `<path d="${groundFill}" fill="#fff" opacity=".6"/>` +
+      front.map(t => stalk(t) + head(t)).join('') +
+      `<path d="${groundFill}" fill="url(#pldd)"/><path d="${edge}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      `<path d="M0 1.5 H${W} M0 ${H - 1.5} H${W}" stroke="${INK}" stroke-width="3"/>` + labels + `</svg>`;
+  };
+  const plateObs = new ResizeObserver(drawPlate);
+  plateObs.observe(plate);
+
+  /* ---------- texture panels, one manga strip ---------- */
+  const outlineUnion = (shapes, fill, sw) => shapes.map(d => `<path d="${d}" fill="${INK}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`).join('') + shapes.map(d => `<path d="${d}" fill="${fill}"/>`).join('');
+  const blob = (cx, cy, rx, ry, k, amp, ph) => {
+    let d = '';
+    for (let i = 0; i <= 72; i++) {
+      const t = i / 72 * Math.PI * 2, m = 1 + amp * Math.sin(k * t + ph);
+      d += (i ? ' L' : 'M') + f1(cx + Math.cos(t) * rx * m) + ' ' + f1(cy + Math.sin(t) * ry * m);
+    }
+    return d + ' Z';
+  };
+  const circ = (x, y, rr) => `M${f1(x - rr)} ${f1(y)} a${f1(rr)} ${f1(rr)} 0 1 0 ${f1(rr * 2)} 0 a${f1(rr)} ${f1(rr)} 0 1 0 ${f1(-rr * 2)} 0 Z`;
+  const panels = {
+    sauce: (r, p) => {
+      const grad = gradation(p + 'g', 0, 110, 300, 110, 1.6, false);
+      const pool = blob(150, 152, 108, 40, 5, 0.05, 1.2);
+      const stream = 'M196 0 C196 40 190 80 184 126 L208 126 C204 80 206 40 210 0 Z';
+      let s = `<defs>${tones(p)}${grad.defs}<clipPath id="${p}c"><path d="${pool}"/></clipPath></defs><rect width="300" height="220" fill="#fff"/><g opacity=".3">${grad.body}</g>`;
+      s += outlineUnion([pool, stream], AMB, 3.6);
+      s += `<g clip-path="url(#${p}c)"><ellipse cx="160" cy="200" rx="130" ry="38" fill="${AMB_D}"/></g>`;
+      s += `<path d="M200 6 C199 46 196 86 192 120" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<path d="M70 132 Q110 118 150 122" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M162 124 Q172 124 180 126" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>`;
+      s += `<path d="M168 126 q20 -8 40 0 M160 132 q30 -11 56 0" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>`;
+      const cr = [[96, 150, 13], [124, 160, 9], [228, 150, 11], [84, 166, 7], [206, 166, 8], [140, 146, 7]];
+      cr.forEach(([x, y, z]) => {
+        s += `<path d="M${x} ${y - z} L${f1(x + z * 0.62)} ${y} L${x} ${f1(y + z * 0.72)} L${f1(x - z * 0.62)} ${y} Z" fill="#fff" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>` +
+          `<path d="M${x} ${y - z} L${x} ${f1(y + z * 0.72)}" stroke="${INK}" stroke-width=".9"/><path d="M${f1(x - z * 0.62)} ${y} L${f1(x + z * 0.62)} ${y}" stroke="${INK}" stroke-width=".9"/>`;
+      });
+      return s + sparkle(110, 128, 9) + sparkle(244, 132, 6);
+    },
+    badder: (r, p) => {
+      const parts = [blob(150, 160, 98, 34, 3, 0.03, 0)];
+      [[86, 140, 30], [122, 120, 36], [166, 116, 38], [206, 134, 30], [146, 98, 24]].forEach(([x, y, rr]) => parts.push(circ(x, y, rr)));
+      let s = `<defs>${tones(p)}<clipPath id="${p}c">${parts.map(d => `<path d="${d}"/>`).join('')}</clipPath></defs><rect width="300" height="220" fill="#fff"/>`;
+      s += `<rect x="0" y="0" width="300" height="220" fill="url(#${p}dt)" opacity=".18"/>`;
+      s += outlineUnion(parts, '#F3D79E', 3.6);
+      s += `<g clip-path="url(#${p}c)"><circle cx="232" cy="196" r="110" fill="url(#${p}dt)"/><circle cx="250" cy="214" r="80" fill="url(#${p}dd)"/></g>`;
+      s += `<path d="M118 104 q12 -10 24 -2 M100 126 q10 -9 22 -3 M160 98 q14 -8 26 2 M190 122 q8 -7 18 0 M136 140 q14 -10 28 0" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>`;
+      s += `<ellipse cx="128" cy="100" rx="13" ry="7" transform="rotate(-25 128 100)" fill="#fff"/><circle cx="148" cy="88" r="3" fill="#fff"/>`;
+      s += `<path d="M40 112 q-8 -8 -4 -18 M48 96 q-4 -6 0 -12 M262 108 q8 -8 4 -18 M254 92 q4 -6 0 -12" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`;
+      return s;
+    },
+    sugar: (r, p) => {
+      let s = `<defs>${tones(p)}<pattern id="${p}ln" width="6" height="6" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="${INK}" stroke-width="1"/></pattern></defs><rect width="300" height="220" fill="#fff"/>`;
+      s += `<rect x="0" y="0" width="300" height="220" fill="url(#${p}ln)" opacity=".16"/>`;
+      s += `<path d="M30 190 Q150 176 270 190" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+      const gr = [];
+      for (let k = 0; k < 170; k++) {
+        const x = 56 + r() * 188, h = 96 * (1 - ((x - 150) / 96) ** 2);
+        gr.push([x, 186 - Math.sqrt(r()) * h, 3.2 + r() * 3.2, r()]);
+      }
+      s += gr.sort((a, b) => a[1] - b[1]).map(([x, y, z, t]) => {
+        let pts = '';
+        for (let j = 0; j < 5; j++) {
+          const an = j / 5 * Math.PI * 2 + t * 6, rr = z * (0.75 + ((t * 97 + j * 0.37) % 1) * 0.5);
+          pts += f1(x + Math.cos(an) * rr) + ',' + f1(y + Math.sin(an) * rr * 0.85) + ' ';
+        }
+        const c = t < 0.3 ? AMB_D : t < 0.72 ? AMB : AMB_L;
+        return `<polygon points="${pts}" fill="${c}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>` + (t > 0.85 ? `<circle cx="${f1(x - z * 0.3)}" cy="${f1(y - z * 0.3)}" r="1.3" fill="#fff"/>` : '');
+      }).join('');
+      return s + sparkle(96, 82, 10) + sparkle(206, 70, 7) + sparkle(150, 52, 5);
+    },
+    shatter: (r, p) => {
+      const cx = 150, cy = 116;
+      let s = `<defs>${tones(p)}</defs><rect width="300" height="220" fill="#fff"/>`;
+      for (let k = 0; k < 84; k++) {
+        const a = k / 84 * Math.PI * 2 + (r() - 0.5) * 0.05, r0 = 86 + r() * 34, w = 1.2 + r() * 3.2;
+        const ox = Math.cos(a), oy = Math.sin(a), px = -oy * w, py = ox * w;
+        s += `<path d="M${f1(cx + ox * r0)} ${f1(cy + oy * r0 * 0.75)} L${f1(cx + ox * 260 + px)} ${f1(cy + oy * 260 + py)} L${f1(cx + ox * 260 - px)} ${f1(cy + oy * 260 - py)} Z" fill="${INK}"/>`;
+      }
+      const slab = [[78, 96], [124, 76], [196, 80], [232, 108], [220, 150], [160, 162], [96, 152], [70, 124]];
+      const sp = slab.map(q => q.join(',')).join(' ');
+      s += `<defs><clipPath id="${p}c"><polygon points="${sp}"/></clipPath></defs>`;
+      s += `<polygon points="${sp}" fill="${AMB}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>`;
+      s += `<g clip-path="url(#${p}c)"><polygon points="232,96 232,170 60,170 150,128" fill="${AMB_D}"/><polygon points="70,80 150,74 120,104 70,112" fill="${AMB_L}"/></g>`;
+      const ix = 152, iy = 116;
+      const ends = [[124, 76], [204, 81], [232, 120], [184, 158], [112, 156], [72, 116]];
+      ends.forEach(([ex, ey], k) => {
+        let d = `M${ix} ${iy}`;
+        for (let j = 1; j <= 3; j++) { const t = j / 3, jx = j < 3 ? (r() - 0.5) * 12 : 0, jy = j < 3 ? (r() - 0.5) * 10 : 0; d += ` L${f1(ix + (ex - ix) * t + jx)} ${f1(iy + (ey - iy) * t + jy)}`; }
+        s += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+        if (k % 2 === 0) s += `<path d="${d}" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" transform="translate(2 -2)" opacity=".85"/>`;
+      });
+      s += `<polygon points="${ix - 12},${iy - 6} ${ix + 2},${iy - 13} ${ix + 14},${iy - 3} ${ix + 8},${iy + 10} ${ix - 9},${iy + 8}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+      s += `<path d="M92 92 L120 84" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      [[62, 60, 9], [242, 70, 7], [236, 176, 8], [70, 170, 6]].forEach(([x, y, z]) => {
+        s += `<polygon points="${x},${y - z} ${x + z},${y + z * 0.6} ${x - z * 0.7},${y + z * 0.4}" fill="${AMB}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`;
+      });
+      return s + sparkle(208, 92, 9) + sparkle(104, 140, 6);
+    }
+  };
+  document.querySelectorAll('.spec').forEach((svg, i) => {
+    const k = svg.dataset.k;
+    svg.innerHTML = panels[k](rnd(101 + i * 37), 'p' + i + k) + `<rect x="1.5" y="1.5" width="297" height="217" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  });
+
+  /* ---------- rotating state warning ---------- */
+  const rotating = [
+    'Cannabis can be addictive.',
+    'Cannabis can impair concentration and coordination. Do not operate a vehicle or machinery under the influence of cannabis.',
+    'There may be health risks associated with consumption of this product.',
+    'Cannabis is not recommended for use by persons who are pregnant or nursing.'
+  ];
+  const slot = document.getElementById('rotating-warning');
+  if (slot) slot.textContent = rotating[Math.floor(Math.random() * rotating.length)];
+
+  /* ---------- age gate ---------- */
+  const KEY = 'rr-age-ok', gate = document.getElementById('gate');
+  const remembered = () => { try { return localStorage.getItem(KEY) === 'yes'; } catch (e) { return false; } };
+  const remember = () => { try { localStorage.setItem(KEY, 'yes'); } catch (e) { /* ask again next visit */ } };
+  if (!remembered()) {
+    gate.hidden = false;
+    document.body.classList.add('gated');
+    const yes = document.getElementById('gate-yes'), no = document.getElementById('gate-no');
+    yes.focus();
+    yes.addEventListener('click', () => { remember(); gate.hidden = true; document.body.classList.remove('gated'); });
+    no.addEventListener('click', () => {
+      document.getElementById('gate-title').textContent = 'Sorry, you need to be 21 or older.';
+      document.getElementById('gate-desc').textContent = 'This site is only for adults 21 and over.';
+      document.getElementById('gate-actions').remove();
+    });
+    gate.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const items = gate.querySelectorAll('button');
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+}
+</script>
+</body>
+</html>
